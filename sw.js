@@ -1,6 +1,6 @@
-const CACHE = 'speechy-shell-v24';
+const CACHE = 'speechy-shell-v25';
 const BASE = new URL('./', self.location.href);
-const SHELL = ['./','./index.html','./pwa.js','./storage.js','./backup.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'].map(path => new URL(path, BASE).href);
+const SHELL = ['./','./index.html','./pwa.js','./storage.js','./backup.js','./voice.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'].map(path => new URL(path, BASE).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url => new Request(url, {cache:'reload'})))));
 });

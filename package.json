@@ -10,7 +10,8 @@
     "test:browser": "node tests/browser.cjs",
     "test:dwell": "node tests/dwell.cjs",
     "test:settings": "node tests/settings.cjs",
-    "test:groups": "node tests/groups.cjs"
+    "test:groups": "node tests/groups.cjs",
+    "test:voice": "node tests/voice.cjs"
   }
 }
 

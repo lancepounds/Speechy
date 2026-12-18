@@ -944,6 +944,41 @@
   .settings-button-size label{flex:1 0 100%;white-space:normal}
   .settings-button-size input[type=range]{min-width:70px;flex:1 1 100px}
   .settings-panel .settings-button-size button{min-height:44px}
+  /* ---- voice to text ---- */
+  .voice-panel{max-width:820px}
+  .voice-tabs{display:flex;gap:1px;border-bottom:1px solid #919B9C;margin:0 0 12px}
+  .voice-tabs button{min-height:44px;padding:8px 14px;font-size:15px;color:#000;background:linear-gradient(180deg,#FFFFFF,#ECEBE6 90%,#D6D0C5);border:1px solid #919B9C;border-bottom:none;border-radius:3px 3px 0 0;margin-top:2px}
+  .voice-tabs button[aria-pressed="true"]{background:#fff;font-weight:bold;margin-top:0;padding-bottom:10px;box-shadow:inset 0 3px 0 #FFC83C;margin-bottom:-1px}
+  .voice-top{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center}
+  @media(max-width:620px){.voice-top{grid-template-columns:minmax(0,1fr)}}
+  .act.voice-mic{width:100%;min-height:120px;font-size:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 2px #98B8EA,inset -1px -1px 0 rgba(0,0,0,.08)}
+  .voice-mic .voice-dot{width:22px;height:22px;border-radius:50%;background:#C33;border:2px solid #fff;box-shadow:0 0 0 1px #7A1F1F}
+  .act.voice-mic[aria-pressed="true"]{background:#FFF4C2;box-shadow:inset 0 0 0 3px #E0A000}
+  .act.voice-mic[aria-pressed="true"] .voice-dot{background:#2C8F2C;box-shadow:0 0 0 1px #1C5E1C,0 0 0 6px #2C8F2C44}
+  .voice-screen{min-height:120px;padding:10px 12px;background:#fff;border:1px solid #7F9DB9;box-shadow:inset 1px 1px 0 #00000014;font-size:20px;font-weight:bold;line-height:1.3;overflow-wrap:anywhere;color:#000}
+  .voice-screen .voice-wait{font-weight:normal;font-size:15px;color:#555}
+  .voice-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+  @media(max-width:520px){.voice-choices{grid-template-columns:minmax(0,1fr)}}
+  .voice-choices .tile{min-height:64px;flex-direction:column;gap:4px;text-align:left;align-items:flex-start}
+  .voice-choices .tile small{font-weight:normal;font-size:13px}
+  .voice-choices .tile.voice-best{grid-column:1/-1;font-size:20px;min-height:76px;box-shadow:inset 0 0 0 2px #98B8EA}
+  .voice-panel h3{font-size:16px;margin:14px 0 6px}
+  .voice-panel input[type=text]{width:100%;min-height:44px;font:inherit;font-size:16px;padding:6px 8px;border:1px solid #7F9DB9;background:#fff;color:#000}
+  .voice-samples{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+  .voice-samples li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 4px 4px 10px;background:#fff;border:1px solid #AAA99F;color:#000}
+  .voice-samples li span{overflow-wrap:anywhere}
+  .voice-samples button{min-height:44px;padding:6px 10px}
+  .voice-meter{height:14px;border:1px solid #7F9DB9;background:#fff;padding:1px;margin:8px 0 4px}
+  .voice-meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#2C8F2C 0 9px,transparent 9px 11px)}
+  .voice-panel details{margin-top:8px}
+  .voice-panel summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:bold}
+  [data-theme="dark"] :is(.voice-screen,.voice-samples li,.voice-meter){background:#111;border-color:#555;color:#EDEDED}
+  [data-theme="dark"] .voice-screen .voice-wait{color:#BBB}
+  [data-theme="dark"] .voice-tabs button{background:linear-gradient(180deg,#4A4A4A,#333);color:#EDEDED;border-color:#555}
+  [data-theme="dark"] .voice-tabs button[aria-pressed="true"]{background:#111}
+  [data-theme="dark"] .act.voice-mic[aria-pressed="true"]{background:#3A3000;color:#FFF}
+  [data-theme="sepia"] :is(.voice-screen,.voice-samples li,.voice-meter,.voice-tabs button[aria-pressed="true"]){background:var(--field);color:var(--ink);border-color:var(--edge)}
+  [data-high-contrast] :is(.voice-screen,.voice-samples li,.voice-meter,.voice-tabs button){background:#000;color:var(--ink);border:2px solid var(--edge)}
   [data-theme="dark"] .settings-section{background:#242424;border-color:#5C5C5C}
   [data-theme="dark"] .settings-footer{border-color:#555}
   @media(max-width:640px){.settings-grid{grid-template-columns:1fr}.settings-panel{max-height:calc(100dvh - 16px);width:calc(100% - 16px)}.settings-body{padding:10px}.settings-section{padding:8px 12px 12px}.settings-header{padding:4px 10px}}
@@ -1149,6 +1184,7 @@
 
   <div class="dock">
     <button id="typeBtn">Type something</button>
+    <button id="voiceBtn" type="button" aria-haspopup="dialog" aria-controls="voiceDialog">Voice to text</button>
     <button id="momentBtn" type="button">Give me a moment</button>
     <button class="card" id="cardBtn">Card</button>
   </div>
@@ -1255,6 +1291,48 @@
     <p id="findPhraseMode"></p>
     <p id="findPhraseStatus" role="status" aria-live="polite"></p>
     <div id="findPhraseResults"></div>
+  </div>
+</dialog>
+
+<dialog id="voiceDialog" class="settings-panel voice-panel" aria-labelledby="voiceTitle">
+  <div class="settings-header"><h2 id="voiceTitle">Voice to text</h2><button id="voiceClose" type="button" aria-label="Close voice to text">×</button></div>
+  <div class="settings-body">
+    <div class="voice-tabs" role="group" aria-label="Voice to text section">
+      <button id="voiceTabTalk" type="button" aria-pressed="true">Talk</button>
+      <button id="voiceTabTrain" type="button" aria-pressed="false">Teach my voice</button>
+    </div>
+    <p id="voiceSupport" class="settings-hint" role="status"></p>
+    <section id="voiceTalk" aria-label="Talk">
+      <div class="voice-top">
+        <button id="voiceMic" class="act voice-mic" type="button" aria-pressed="false"><span class="voice-dot" aria-hidden="true"></span><span id="voiceMicLabel">Start listening</span></button>
+        <div class="voice-screen" id="voiceScreen" aria-live="polite"><span class="voice-wait">Tap Start listening, then say a phrase. Speechy shows what it thinks you said. Tap the right one to say it.</span></div>
+      </div>
+      <p id="voiceHeardLine" class="settings-hint"></p>
+      <div id="voiceChoices" class="voice-choices"></div>
+      <details id="voiceFix">
+        <summary>Not on the list? Type what you said</summary>
+        <label for="voiceFixInput">What did you say?</label>
+        <input id="voiceFixInput" type="text" autocomplete="off" placeholder="Start typing a phrase">
+        <div id="voiceFixResults" class="voice-choices"></div>
+      </details>
+      <label class="settings-choice"><input type="checkbox" id="voiceAuto"> Say it right away when Speechy is sure</label>
+    </section>
+    <section id="voiceTrain" aria-label="Teach my voice" hidden>
+      <p class="settings-hint">Pick a phrase, tap Record, and say it the way you usually do. Whatever the recognizer hears, even if it is wrong, is saved as how your voice sounds for that phrase. About five samples works well.</p>
+      <label for="voiceTrainFind">Find a phrase to teach</label>
+      <input id="voiceTrainFind" type="text" autocomplete="off" placeholder="Try water, help, or repeat">
+      <div id="voiceTrainResults" class="voice-choices"></div>
+      <div id="voiceTrainCurrent" hidden>
+        <h3>Teaching: <span id="voiceTrainPhrase"></span></h3>
+        <div class="voice-meter" aria-hidden="true"><i id="voiceTrainMeter"></i></div>
+        <p id="voiceTrainCount" class="settings-hint"></p>
+        <button id="voiceTrainRec" class="act voice-mic" type="button" aria-pressed="false"><span class="voice-dot" aria-hidden="true"></span><span id="voiceTrainRecLabel">Record a sample</span></button>
+        <p id="voiceTrainLive" class="settings-hint" aria-live="polite"></p>
+        <ul id="voiceTrainList" class="voice-samples"></ul>
+      </div>
+      <h3>Phrases you have taught</h3>
+      <div id="voiceTaught" class="voice-choices"></div>
+    </section>
   </div>
 </dialog>
 
@@ -1747,7 +1825,7 @@ const DEFAULT_QUICK_PHRASES = [
   "I'm going to type this out instead.",
   "Could you come back to me after the next person?"
 ];
-const DEFAULT_SETTINGS = {rate:0.95, voiceURI:null, card:CARD_DEFAULT, theme:'auto', uiStyle:'nested', largeTargets:false, classicButtonSize:80, topicsVisible:true, topicsPinned:true, topicWidth:200, dwellEnabled:false, dwellMs:1500};
+const DEFAULT_SETTINGS = {rate:0.95, voiceURI:null, card:CARD_DEFAULT, theme:'auto', uiStyle:'nested', largeTargets:false, classicButtonSize:80, topicsVisible:true, topicsPinned:true, topicWidth:200, dwellEnabled:false, dwellMs:1500, voiceAuto:false};
 let settings = {...DEFAULT_SETTINGS};
 let activeCat = CATS.some(c=>c.id===location.hash.slice(1)) ? location.hash.slice(1) : 'now';
 let radialPage = {};
@@ -1761,6 +1839,7 @@ let addTarget = null;
 let gifs = {}; // { phrase text: direct GIF URL }
 let gifPreviousFocus = null;
 let gifUploads = {}; // {phrase: IndexedDB key}
+let voiceHeard = {}; // {phrase: [what speech recognition heard when the user said it]}
 let gifDatabase = null, gifOpening = null;
 async function openGifDatabase(){
   if(gifDatabase)return gifDatabase;
@@ -1819,6 +1898,7 @@ function apply(raw){
   phraseOrder = raw.phraseOrder || {}; phraseSizes = raw.phraseSizes || {};
   gifs = raw.gifs && typeof raw.gifs==='object' && !Array.isArray(raw.gifs) ? raw.gifs : {};
   gifUploads = raw.gifUploads && typeof raw.gifUploads==='object' ? raw.gifUploads : {};
+  voiceHeard = raw.voiceHeard && typeof raw.voiceHeard==='object' && !Array.isArray(raw.voiceHeard) ? raw.voiceHeard : {};
   counts = raw.counts || {}; starred = Array.isArray(raw.starred) ? [...new Set(raw.starred)] : [...DEFAULT_STARRED]; settings = Object.assign({}, DEFAULT_SETTINGS, raw.settings || {});
   // the saved card still carries the old "injury" wording unless he edited it himself
   if(settings.card === CARD_OLD) settings.card = CARD_DEFAULT;
@@ -1839,7 +1919,7 @@ function save(){
 }
 
 function boardSnapshot(){
-  return JSON.parse(JSON.stringify({custom, removed, counts, starred, settings, gifs, gifUploads, phraseOrder, phraseSizes}));
+  return JSON.parse(JSON.stringify({custom, removed, counts, starred, settings, gifs, gifUploads, voiceHeard, phraseOrder, phraseSizes}));
 }
 function refreshBoard(){
   applyTheme(); applyAccessSettings(); applyClassicButtonSize(); applyTopicSettings(); applyDwellSettings(); updateStyleButton();
@@ -3515,6 +3595,7 @@ document.addEventListener('fullscreenchange', ()=>{
 <button id="installAppConfirm" class="tbtn" type="button" hidden style="min-height:44px">Install Speechy</button>
 <form method="dialog"><button class="tbtn" style="min-height:44px">Close</button></form>
 </dialog>
+<script src="./voice.js"></script>
 <script src="./pwa.js" defer></script>
 </body>
 </html>
