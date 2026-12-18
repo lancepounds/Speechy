@@ -80,7 +80,7 @@ const root=path.resolve(__dirname,'..');
     const screenshots=await fs.mkdtemp(path.join(os.tmpdir(),'speechy-groups-'));
     for(const [name,width,height] of [['desktop',1280,900],['ipad',1024,768],['phone',390,844],['small-phone',320,780]]){
       await page.setViewportSize({width,height});await choose('work');
-      assert.deepEqual(await page.locator('.book-button').allTextContents(),['Legal practice & experience','Meetings & contact','Documents & follow-up','Decisions & deadlines','Assistive tech & access']);
+      assert.deepEqual(await page.locator('.book-button').allTextContents(),['Legal practice & experience','Meetings & contact','Documents & follow-up','Decisions & deadlines','Assistive tech & access','Career & next role']);
       assert.equal(await page.locator('.content').evaluate(element=>element.scrollWidth<=element.clientWidth),true,`${name}: no horizontal overflow`);
       for(const button of await page.locator('.book-button').all()){
         assert.equal(await button.evaluate(element=>element.scrollWidth<=element.clientWidth&&element.scrollHeight<=element.clientHeight),true,`${name}: group title fits`);
