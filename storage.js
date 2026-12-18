@@ -16,7 +16,7 @@ window.SpeechyStorage = (() => {
     }
   };
   function valid(value) {
-    if (!object(value) || !Object.keys(value).some(key => ['custom','removed','settings','starred','counts','gifs','gifUploads','phraseOrder','phraseSizes'].includes(key))) throw Error('This file does not contain a Speechy board.');
+    if (!object(value) || !Object.keys(value).some(key => ['custom','removed','settings','starred','counts','gifs','gifUploads','voiceHeard','phraseOrder','phraseSizes'].includes(key))) throw Error('This file does not contain a Speechy board.');
     // Reject unsafe keys before any data is applied to settings or phrase maps.
     function safe(item) {
       if (!item || typeof item !== 'object') return;
@@ -26,13 +26,16 @@ window.SpeechyStorage = (() => {
       }
     }
     safe(value);
-    for (const key of ['custom','removed','settings','gifs','gifUploads','counts','phraseOrder','phraseSizes']) {
+    for (const key of ['custom','removed','settings','gifs','gifUploads','voiceHeard','counts','phraseOrder','phraseSizes']) {
       if (value[key] !== undefined && !object(value[key])) throw Error('Invalid board field: ' + key);
     }
     for (const key of ['custom','removed','phraseOrder']) {
       for (const list of Object.values(value[key] || {})) {
         if (!Array.isArray(list) || !list.every(p => typeof p === 'string')) throw Error('Invalid phrase list.');
       }
+    }
+    for (const list of Object.values(value.voiceHeard || {})) {
+      if (!Array.isArray(list) || !list.every(p => typeof p === 'string')) throw Error('Invalid voice training.');
     }
     if (value.starred !== undefined && (!Array.isArray(value.starred) || !value.starred.every(p => typeof p === 'string'))) throw Error('Invalid favorites.');
     for (const key of ['gifs','gifUploads']) {
@@ -49,7 +52,7 @@ window.SpeechyStorage = (() => {
       if (settings[key] !== undefined && typeof settings[key] !== 'string') throw Error('Invalid setting: ' + key);
     }
     if (settings.voiceURI !== undefined && settings.voiceURI !== null && typeof settings.voiceURI !== 'string') throw Error('Invalid voice.');
-    for (const key of ['largeTargets','topicsVisible','topicsPinned','dwellEnabled']) {
+    for (const key of ['largeTargets','topicsVisible','topicsPinned','dwellEnabled','voiceAuto']) {
       if (settings[key] !== undefined && typeof settings[key] !== 'boolean') throw Error('Invalid setting: ' + key);
     }
     return value;

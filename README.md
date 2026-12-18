@@ -12,6 +12,33 @@ Choose **Give me a moment** beside **Type something** to say
 “I have something to say. Please give me a moment.”
 It preserves your message and previous phrase. Touch, keyboard, and dwell work.
 
+## Voice to text
+
+Choose **Voice to text** in the bottom bar, then **Start listening** and say a
+phrase. Speechy shows what the browser heard and the closest phrases on your
+board. Tap the one you meant and it is spoken (or added to your message in
+**Tap builds**). Listening stops when you tap again or after a short pause, so
+nothing has to be held down. Touch, keyboard and dwell work.
+
+Speech recognition is not built for every voice. Speechy learns how the
+recognizer hears *your* voice instead:
+
+- **Every choice teaches it.** When you tap a phrase after it misheard you, the
+  misheard words are saved with that phrase, so the same sound finds it next time.
+- **Not on the list?** Type what you said. Speechy speaks it and remembers it.
+- **Teach my voice:** pick any phrase (or type a new one), tap **Record a
+  sample**, and say it the way you usually do. About five samples is a good start.
+  Samples can be reviewed and removed.
+- **Say it right away when Speechy is sure** speaks a confident match at once;
+  the other choices stay on screen so you can correct it.
+
+No account or API key is needed. Recognition comes from the browser's built-in
+speech engine (Chrome, Edge, and Safari on iPhone and iPad; Firefox has none, so
+typing is offered instead). Some browsers, including Chrome, send the audio to
+their online speech service, so recognition needs an internet connection. Your
+voice training is saved on this device with the rest of the board and is included
+in backups.
+
 ## Settings panel
 
 Choose **Settings** beside the Speechy name at the top. The section shortcuts jump directly to each group:
