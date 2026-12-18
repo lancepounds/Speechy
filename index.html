@@ -1401,6 +1401,7 @@ const CATS = [
   {id:'starred', name:'★ Starred', color:'var(--c-joke)'},
   {id:'recent',  name:'Used most', color:'var(--c-recent)'},
   {id:'quick',   name:'Quick answers', color:'var(--c-now)'},
+  {id:'about',   name:'About me', color:'var(--c-people)'},
   {id:'addon',   name:'Add on', color:'var(--c-people)', compact:true, addon:true},
   {id:'now',     name:'Right now', color:'var(--c-now)'},
   {id:'home',    name:'Home & caregiver', color:'var(--c-now)'},
@@ -1495,6 +1496,32 @@ const JOKE_GROUPS = [
 ];
 
 const BASE = {
+  about:[
+    "Hi, I'm Lance Pounds. I'm an attorney here in Omaha, and I work on disability rights and Medicaid cases. I have cerebral palsy, so my speech takes a little patience, but I understand everything you say.",
+    "A little about me: I came to Omaha from Boise to marry my wife, Janae. I'm a lawyer who helps people with disabilities get support at home. I also build assistive tech, fish at my family's lake, and hang out with our dog, Rosie.",
+    "In short: I'm a lawyer, a husband, a builder of assistive tech, and a Boise guy living in Omaha.",
+    "I've been practicing law for about five years.",
+    "Before I started practicing, I worked as a paralegal at the U.S. Attorney's Office in Portland, Oregon.",
+    "I'm licensed to practice in Nebraska.",
+    "My work covers Medicaid, disability rights, appeals, and Social Security cases.",
+    "I care about people being able to live at home instead of in an institution.",
+    "I just became a certified Project Management Professional.",
+    "I work with several firms as an independent contractor.",
+    "I have cerebral palsy. It affects my speech and my movement, not my thinking.",
+    "I use a power wheelchair to get around.",
+    "Speaking takes me more effort, so I sometimes use this app to talk.",
+    "I'd rather meet face to face than talk on the phone.",
+    "If you don't catch something I say, just ask. I'd rather repeat it than have you guess.",
+    "I moved to Omaha to marry my wife, Janae.",
+    "My faith is a big part of my life.",
+    "We have a cavapoo named Rosie.",
+    "My family has a lake in Omaha where we go fishing.",
+    "Boise will always feel like home to me.",
+    "In Idaho, I was very involved in adaptive recreation.",
+    "I like building things, from apps to 3D-printed tools.",
+    "I'm working on starting an assistive technology center called Press Play.",
+    "I volunteer whenever I can. Grief Share and Habitat for Humanity are two of my favorites."
+  ],
   home:[
     "Could you help me get set up for the day?",
     "Could you help me transfer to my chair?",
@@ -2069,6 +2096,13 @@ function phrasesFor(cat){
 // Content groups refer to the original phrases, never to positions in a user's
 // reordered board. Filtering the current list preserves edits and local order.
 const PHRASE_GROUPS = {
+  about:[
+    ["Introduce myself", [0, 1, 2]],
+    ["Work & background", [3, 4, 5, 6, 7, 8, 9]],
+    ["My speech & my chair", [10, 11, 12, 13, 14]],
+    ["Faith & family", [15, 16, 17, 18]],
+    ["What I care about", [19, 20, 21, 22, 23]]
+  ],
   home:[
     ["Getting ready & moving", [0, 1, 2, 5]],
     ["Comfort & my body", [6, 7, 8]],
